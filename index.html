@@ -1,1 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Happy Birthday, Beautiful! 💗</title>
+
+    <style>
+/* OPENING SCREEN */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: linear-gradient(
+        135deg,
+        #ffe1e9,
+        #fff8f3,
+        #f9d3dc
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.intro-content {
+    max-width: 500px;
+}
+
+.intro-heart {
+    font-size: 65px;
+    margin: 25px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+.intro-content h1 {
+    font-size: 55px;
+    color: #b84f6b;
+}
+
+.intro-content p {
+    margin-top: 20px;
+    color: #805c65;
+}
+
+.small-text {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #b84f6b;
+}
+
+.footer-text {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #a87580;
+}
+
+#mainWebsite {
+    min-height: 100vh;
+}
+/* PHOTO GALLERY */
+
+.gallery {
+    margin: 60px auto;
+    max-width: 900px;
+    padding: 25px;
+    text-align: center;
+}
+
+.gallery h2 {
+    color: #b84f6b;
+    font-size: 30px;
+}
+
+.gallery-intro {
+    color: #805c65;
+    margin-bottom: 30px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(150, 70, 90, 0.12);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-card p {
+    color: #805c65;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-card img {
+        height: 280px;
+    }
+}
+/* REASONS SECTION */
+
+.reasons {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.reasons h2 {
+    color: #b84f6b;
+    font-size: 30px;
+}
+
+.reasons p {
+    color: #805c65;
+}
+
+.reason-heart {
+    font-size: 45px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.reason-box {
+    background: #fff0f4;
+    border: 1px solid #f5c6d2;
+    border-radius: 18px;
+    padding: 30px 20px;
+    margin: 25px 0;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reason-box p {
+    font-size: 19px;
+    color: #a74763;
+    line-height: 1.6;
+}
+
+.reasons button {
+    background: #c45b78;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+}
+/* LOVE LETTER */
+
+.love-letter {
+    max-width: 650px;
+    margin: 80px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.love-letter h2 {
+    color: #b84f6b;
+    font-size: 30px;
+}
+
+.letter-intro {
+    color: #805c65;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    background: linear-gradient(135deg, #ffe1e9, #fff5f0);
+    padding: 35px 20px;
+    border-radius: 20px;
+    border: 1px solid #f2c2cf;
+    box-shadow: 0 8px 20px rgba(150, 70, 90, 0.12);
+}
+
+.envelope-icon {
+    font-size: 75px;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.envelope p {
+    color: #a74763;
+    font-size: 18px;
+}
+
+.envelope button {
+    background: #c45b78;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.letter-content {
+    display: none;
+    background: #fffaf5;
+    padding: 35px 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: 1px solid #f1d5d9;
+    box-shadow: 0 5px 20px rgba(150, 70, 90, 0.1);
+    text-align: left;
+    line-height: 1.9;
+    color: #805c65;
+}
+
+.letter-content h3 {
+    color: #b84f6b;
+    text-align: center;
+}
+
+.letter-ending {
+    text-align: right;
+    color: #b84f6b;
+    font-weight: bold;
+    margin-top: 30px;
+}
+/* SURPRISE GIFT */
+
+.gift-section {
+    max-width: 650px;
+    margin: 80px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.gift-section h2 {
+    color: #b84f6b;
+    font-size: 30px;
+}
+
+.gift-section p {
+    color: #805c65;
+}
+
+.gift-box {
+    background: linear-gradient(135deg, #ffe1e9, #fff5f0);
+    border: 1px solid #f2c2cf;
+    border-radius: 20px;
+    padding: 35px 20px;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift-box:hover {
+    transform: translateY(-5px);
+}
+
+.gift-emoji {
+    font-size: 85px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.gift-message {
+    display: none;
+    background: #fffaf5;
+    border: 1px solid #f1d5d9;
+    border-radius: 18px;
+    padding: 30px 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+    box-shadow: 0 5px 20px rgba(150, 70, 90, 0.1);
+}
+
+.gift-message h3 {
+    color: #b84f6b;
+}
+/* FLOATING DECORATIONS */
+
+#floating-decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.floating-decoration {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 2px 5px rgba(220, 100, 140, 0.2));
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+
+}
+/* CONFETTI */
+
+.confetti-piece {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    border-radius: 3px;
+    z-index: 200;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+
+}
+/* ==================================
+   CIARRA'S BIRTHDAY WEBSITE
+   FULL VISUAL MAKEOVER
+================================== */
+
+
+/* GLOBAL WEBSITE STYLE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe3ec, transparent 35%),
+        radial-gradient(circle at 90% 40%, #fff0f4, transparent 35%),
+        #fffaf7;
+
+    font-family: 'DM Sans', sans-serif;
+    color: #805c65;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1, h2 {
+    letter-spacing: -0.5px;
+}
+
+
+/* MAIN CONTENT */
+
+#mainWebsite {
+    position: relative;
+    z-index: 10;
+    padding: 40px 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 190, 210, 0.6);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(190, 100, 130, 0.10);
+    padding: 45px 25px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+
+/* HEADINGS */
+
+#mainWebsite h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    color: #b84f6b;
+    line-height: 1.2;
+}
+
+#mainWebsite h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    color: #b84f6b;
+}
+
+
+/* BUTTONS */
+
+button {
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(190, 80, 120, 0.2);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* OPENING SCREEN */
+
+#intro {
+    background:
+        radial-gradient(circle at 15% 15%, #ffffff 0%, transparent 30%),
+        linear-gradient(135deg, #ffe0eb, #fff7f3, #f9d1df);
+}
+
+.intro-content {
+    animation: introAppear 1.2s ease;
+}
+
+.intro-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: #b84f6b;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* PHOTO GALLERY */
+
+.photo-card {
+    border: 1px solid #f7dce4;
+    transform: rotate(-1deg);
+    transition: all 0.35s ease;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-8px) rotate(0deg) scale(1.03);
+    box-shadow: 0 15px 30px rgba(180, 80, 110, 0.16);
+}
+
+.photo-card img {
+    border: 3px solid white;
+}
+
+
+/* REASONS */
+
+.reason-box {
+    background: linear-gradient(135deg, #fff0f4, #ffe3ec);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+}
+
+.reason-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+
+/* LOVE LETTER */
+
+.letter-content {
+    background:
+        linear-gradient(rgba(255,250,245,0.95), rgba(255,250,245,0.95)),
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #f3dce2 32px
+        );
+
+    border-radius: 8px 18px 18px 8px;
+    border-left: 5px solid #e9a3b8;
+}
+
+
+/* GIFT BOX */
+
+.gift-box {
+    box-shadow: 0 12px 30px rgba(190, 100, 130, 0.12);
+}
+
+.gift-box:hover {
+    box-shadow: 0 18px 35px rgba(190, 100, 130, 0.2);
+}
+
+.gift-message {
+    background: linear-gradient(145deg, #fff9f7, #ffeaf0);
+}
+
+
+/* SECTION SPACING */
+
+.gallery,
+.reasons,
+.love-letter,
+.gift-section {
+    position: relative;
+    z-index: 10;
+    margin-top: 90px;
+    margin-bottom: 90px;
+}
+
+
+/* MOBILE IMPROVEMENTS */
+
+@media (max-width: 650px) {
+
+    #mainWebsite {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 30px 18px;
+        border-radius: 20px;
+    }
+
+    .gallery,
+    .reasons,
+    .love-letter,
+    .gift-section {
+        padding-left: 12px;
+        padding-right: 12px;
+        margin-top: 60px;
+        margin-bottom: 60px;
+    }
+
+}
+/* GRAND FINALE */
+
+.grand-finale {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 100px auto 40px;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 30px;
+
+    background:
+        radial-gradient(circle at top left, #ffffff, transparent 35%),
+        linear-gradient(135deg, #ffe0eb, #fff7f3, #f8d2df);
+
+    border: 1px solid #f2c2d0;
+
+    box-shadow: 0 15px 45px rgba(190, 100, 130, 0.13);
+}
+
+.finale-decoration {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.finale-small {
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #b84f6b;
+    font-weight: bold;
+}
+
+.grand-finale h2 {
+    font-size: clamp(32px, 6vw, 50px);
+    color: #b84f6b;
+    margin: 20px 0;
+}
+
+.birthday-cake {
+    font-size: 100px;
+    margin: 25px 0;
+    display: inline-block;
+    filter: drop-shadow(0 8px 10px rgba(180, 80, 110, 0.2));
+}
+
+.finale-message {
+    max-width: 550px;
+    margin: 25px auto;
+    color: #805c65;
+    line-height: 2;
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+.finale-signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #b84f6b;
+    margin: 35px 0;
+    font-style: italic;
+}
+
+.grand-finale button {
+    background: linear-gradient(135deg, #d66b8a, #b84f6b);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 35px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(180, 80, 110, 0.2);
+}
+
+.finale-footer {
+    font-size: 12px;
+    color: #a87580;
+    margin-top: 40px;
+}
+
+@keyframes cakeBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    30% {
+        transform: translateY(-25px) scale(1.1);
+    }
+
+    60% {
+        transform: translateY(0) scale(0.95);
+    }
+}
+
+.cake-bounce {
+    animation: cakeBounce 0.7s ease;
+}
+
+@media (max-width: 650px) {
+    .grand-finale {
+        padding: 45px 20px;
+        margin: 65px 10px 30px;
+    }
+
+    .birthday-cake {
+        font-size: 80px;
+    }
+}
+    </style>
+    <!-- BEAUTIFUL WEBSITE FONTS -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <body>
+<!-- FLOATING DECORATIONS -->
+
+<div id="floating-decorations"></div>
+    <!-- OPENING SCREEN -->
+    <div id="intro">
+
+        <div class="intro-content">
+
+            <div class="small-text">
+                A LITTLE SOMETHING, MADE WITH LOVE
+            </div>
+
+            <div class="intro-heart">💗</div>
+
+            <h1>Hey, Princess...</h1>
+
+            <p>
+                So, someone very special is celebrating
+                her birthday today.
+
+                I wonder who that could be? 👀
+            </p>
+
+            <button onclick="enterWebsite()">
+                Open your surprise 💌
+            </button>
+
+            <div class="footer-text">
+                Made especially for Ciarra ♡
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN BIRTHDAY PAGE -->
+    <div class="container" id="mainWebsite">
+
+        <div class="heart">💗</div>
+
+        <h1>Happy Birthday, Ciarra!</h1>
+
+        <p>
+            Today is all about you, Princess.
+
+            I hope your day is filled with happiness,
+            laughter, love and everything beautiful.
+
+            You deserve the entire world, Ciarra. ❤️
+        </p>
+
+        <button onclick="showSurprise()">
+            Click for a surprise 💌
+        </button>
+
+        <div id="surprise">
+            <h2>You're my favourite person! 🥹</h2>
+            <p>
+                Here's to you, your beautiful smile
+                and many more memories together. 💕
+            </p>
+        </div>
+<!-- PHOTO GALLERY -->
+<section class="gallery">
+
+    <h2>Our Little Collection of Memories 📸</h2>
+
+    <p class="gallery-intro">
+        A few moments, a thousand memories,
+        and one very special girl. 💗
+    </p>
+
+    <div class="photo-grid">
+
+        <div class="photo-card">
+            <img src="static/photos/photo1.jpg"
+                 alt="A special memory">
+            <p>One of my favourite memories ❤️</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="static/photos/photo2.jpg"
+                 alt="A beautiful moment">
+            <p>That beautiful smile of yours 🥹</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="static/photos/photo3.jpg"
+                 alt="Another special memory">
+            <p>Us, making memories 💕</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- REASONS SECTION -->
+
+<section class="reasons">
+
+    <div class="reason-heart">💗</div>
+
+    <h2>100 Little Reasons Why You're Special</h2>
+
+    <p>
+        I could write a whole book about you,
+        but let's start with one...
+    </p>
+
+    <div class="reason-box">
+
+        <p id="reasonText">
+            Ready to find out? 👀
+        </p>
+
+    </div>
+
+    <button onclick="showReason()">
+        Give me a reason 💌
+    </button>
+
+</section>
+<!-- LOVE LETTER SECTION -->
+
+<section class="love-letter">
+
+    <h2>A Little Letter For You, Princess 💌</h2>
+
+    <p class="letter-intro">
+        There's something I've been wanting to tell you...
+    </p>
+
+    <div class="envelope" id="envelope">
+
+        <div class="envelope-icon">💌</div>
+
+        <p>To my favourite girl</p>
+
+        <button onclick="openLetter()">
+            Open your letter ❤️
+        </button>
+
+    </div>
+
+    <div class="letter-content" id="letterContent">
+
+        <h3>My Dearest Ciarra, ❤️</h3>
+
+        <p>
+            First of all, HAPPY BIRTHDAY, PRINCESS! 🥹
+        </p>
+
+        <p>
+            I hope you never forget how special you are.
+            You deserve happiness, beautiful experiences,
+            genuine love and all the little things that
+            make life worth smiling about.
+        </p>
+
+        <p>
+            I hope this new chapter brings you closer
+            to everything you've ever dreamed of.
+            Keep being your beautiful, crazy,
+            amazing self.
+        </p>
+
+        <p>
+            And please, never stop smiling.
+            The world looks a little better with you in it. ❤️
+        </p>
+
+        <p class="letter-ending">
+            With lots of love,<br>
+            Your favourite person. 💗
+        </p>
+
+    </div>
+
+</section>
+<!-- SURPRISE GIFT SECTION -->
+
+<section class="gift-section">
+
+    <h2>Wait... There's One More Thing! 👀</h2>
+
+    <p>
+        Princess, I may have saved the best surprise for last.
+    </p>
+
+    <div class="gift-box" onclick="revealGift()">
+        <div class="gift-emoji" id="giftEmoji">🎁</div>
+        <p>Tap your gift, birthday girl!</p>
+    </div>
+
+    <div class="gift-message" id="giftMessage">
+
+        <h3>Surprise, Princess! 🥹❤️</h3>
+
+        <p>
+            If I could give you one thing today,
+            it would be the ability to see yourself
+            through my eyes.
+        </p>
+
+        <p>
+            Maybe then you'd understand just how
+            incredibly special you are.
+        </p>
+
+        <p>
+            Happy Birthday, Ciarra.
+            Here's to more smiles, more adventures
+            and beautiful memories. 💗
+        </p>
+
+    </div>
+
+</section>
+<!-- GRAND FINALE -->
+
+<section class="grand-finale" id="grandFinale">
+
+    <div class="finale-decoration">🎀</div>
+
+    <p class="finale-small">AND BEFORE YOU GO...</p>
+
+    <h2>Happy Birthday, My Princess! 💗</h2>
+
+    <div class="birthday-cake">🎂</div>
+
+    <p class="finale-message">
+        Ciarra, today the world celebrates you.
+
+        I hope this new chapter of your life is filled
+        with beautiful surprises, unforgettable memories,
+        endless laughter and all the happiness you deserve.
+
+        Never forget how special you are.
+
+        Keep shining, keep smiling and keep being
+        the beautiful soul that you are.
+
+        You deserve the absolute best. ❤️
+    </p>
+
+    <div class="finale-signature">
+        Forever your birthday hype person. 💌
+    </div>
+
+    <button onclick="finalCelebration()">
+        Celebrate again! 🎉
+    </button>
+
+    <p class="finale-footer">
+        Made with love, especially for Ciarra ♡
+    </p>
+
+</section>
+    </div>
+
+
+    <script>
+
+        function enterWebsite() {
+
+            document.getElementById("intro").style.display = "none";
+
+        }
+
+        function showSurprise() {
+
+            document.getElementById("surprise").style.display = "block";
+
+        }
+const reasons = [
+
+    "Your smile could honestly fix a bad day. 🥹",
+
+    "You have this way of making ordinary moments special.",
+
+    "You're effortlessly beautiful, and you don't even realise it. ❤️",
+
+    "Your laugh is one of my favourite sounds.",
+
+    "You can be a little troublemaker, but you're my favourite kind. 😂",
+
+    "I love how you make me smile without even trying.",
+
+    "There's something about you that I just can't explain.",
+
+    "You're my favourite notification. 📱",
+
+    "You deserve to be loved loudly, gently and consistently.",
+
+    "Because you're simply YOU, Princess. 💗"
+
+];
+
+function showReason() {
+
+    const randomIndex = Math.floor(
+        Math.random() * reasons.length
+    );
+
+    document.getElementById("reasonText").innerText =
+        reasons[randomIndex];
+
+}
+function openLetter() {
+
+    const letter = document.getElementById("letterContent");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+function revealGift() {
+
+    const message = document.getElementById("giftMessage");
+    const emoji = document.getElementById("giftEmoji");
+
+    message.style.display = "block";
+
+    emoji.innerText = "🎉";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    launchConfetti();
+
+}
+
+
+// PINK CONFETTI EXPLOSION
+
+function launchConfetti() {
+
+    const confettiColors = [
+        "#ff8fab",
+        "#ffc2d1",
+        "#ff69a6",
+        "#f7b2d9",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti-piece";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            confettiColors[
+                Math.floor(Math.random() * confettiColors.length)
+            ];
+
+        piece.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 0.8 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5000);
+
+    }
+
+}
+// FLOATING HEARTS, BOWS AND SPARKLES
+
+const decorations = ["💗", "🎀", "💕", "✨", "💖", "♡"];
+
+function createFloatingDecoration() {
+
+    const decoration = document.createElement("span");
+
+    decoration.className = "floating-decoration";
+
+    decoration.innerText =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    decoration.style.left = Math.random() * 100 + "vw";
+
+    decoration.style.fontSize =
+        (Math.random() * 18 + 16) + "px";
+
+    decoration.style.animationDuration =
+        (Math.random() * 6 + 7) + "s";
+
+    document.getElementById("floating-decorations")
+        .appendChild(decoration);
+
+    setTimeout(() => {
+        decoration.remove();
+    }, 13000);
+
+}
+
+// Create decorations periodically
+setInterval(createFloatingDecoration, 650);
+function finalCelebration() {
+
+    launchConfetti();
+
+    const cake = document.querySelector(".birthday-cake");
+
+    cake.classList.remove("cake-bounce");
+
+    void cake.offsetWidth;
+
+    cake.classList.add("cake-bounce");
+
+}
+    </script>
+
+</body>
+</body>
+</html>
